@@ -1,0 +1,8 @@
+<?php
+return [
+    'db_host' => 'localhost',
+    'db_name' => 'mamburao_flood',
+    'db_user' => 'root',
+    'db_password' => '',
+    'admin_setup_token' => 'replace-this-with-a-long-random-one-time-token',
+];
