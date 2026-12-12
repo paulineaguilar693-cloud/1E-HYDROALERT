@@ -823,7 +823,7 @@ function applySim(v) {   // ADMIN ONLY (null = back to live weather)
   if (!isAdmin()) return { ok: false, error: 'Only the School Administrator can do this.' };
   if (v === null) { S.sim = null; sv('sim', null); setRain(S.w.liveRain || 0); }
   else { S.sim = Math.max(0, Math.min(70, +v || 0)); sv('sim', S.sim); setRain(S.sim); }
-  evalFlood(); return { ok: true };
+  evalFlood(true); return { ok: true };
 }
 
 const startWeather = () => {
@@ -1079,7 +1079,7 @@ function computeFlood() {
   Object.keys(S.fl).forEach(name => { if (!barangays.includes(name)) delete S.fl[name]; });
 }
 
-function evalFlood() {   // recompute, then send an alert when a barangay changes level
+function evalFlood(suppressAlerts = false) {   // recompute, then optionally suppress alert side effects
   computeFlood();
   const location = activeLocation();
   const before = ld('flvl', {}), now = { ...before }, changed = { red: [], orange: [], green: [] };
@@ -1089,12 +1089,12 @@ function evalFlood() {   // recompute, then send an alert when a barangay change
     if (level !== (before[key] || 'green')) changed[level].push(b);
   });
   sv('flvl', now);
-  if (changed.red.length) {
+  if (!suppressAlerts && changed.red.length) {
     const msg = `FLOOD DANGER (Red) in ${location.name}: ${changed.red.join(', ')}. Move to higher ground and follow your barangay officials.`;
     notify('flood', msg, 'red'); record('flood', 'red', 'Red: ' + changed.red.join(', ')); showOverlay('red', msg);
   }
-  if (changed.orange.length) { notify('flood', `Flood warning (Orange) in ${location.name}: ${changed.orange.join(', ')}. Be ready to evacuate.`, 'orange'); record('flood', 'orange', 'Orange: ' + changed.orange.join(', ')); }
-  if (changed.green.length) { notify('flood', `Flood risk is low again in ${location.name}: ${changed.green.join(', ')}.`, 'green'); record('flood', 'green', 'Low: ' + changed.green.join(', ')); }
+  if (!suppressAlerts && changed.orange.length) { notify('flood', `Flood warning (Orange) in ${location.name}: ${changed.orange.join(', ')}. Be ready to evacuate.`, 'orange'); record('flood', 'orange', 'Orange: ' + changed.orange.join(', ')); }
+  if (!suppressAlerts && changed.green.length) { notify('flood', `Flood risk is low again in ${location.name}: ${changed.green.join(', ')}.`, 'green'); record('flood', 'green', 'Low: ' + changed.green.join(', ')); }
   paint();
   if (S.user && !typing() && ['home', 'flood'].includes(route())) render();
 }
