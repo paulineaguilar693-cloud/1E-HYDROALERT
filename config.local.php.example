@@ -1,0 +1,19 @@
+<<<<<<< HEAD
+<?php
+return [
+    'db_host' => 'localhost',
+    'db_name' => 'mamburao_flood',
+    'db_user' => 'root',
+    'db_password' => '',
+    'admin_setup_token' => 'replace-this-with-a-long-random-one-time-token',
+];
+=======
+<?php
+return [
+    'db_host' => 'localhost',
+    'db_name' => 'mamburao_flood',
+    'db_user' => 'root',
+    'db_password' => '',
+    'admin_setup_token' => 'replace-this-with-a-long-random-one-time-token',
+];
+>>>>>>> 57b844be6da4e12c941b4e0bc9c91c6c48d4bc56
