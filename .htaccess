@@ -1,11 +1,4 @@
-<<<<<<< HEAD
 Options -Indexes
 <FilesMatch "^(config\.php|config\.local\.php)$">
   Require all denied
 </FilesMatch>
-=======
-Options -Indexes
-<FilesMatch "^(config\.php|config\.local\.php)$">
-  Require all denied
-</FilesMatch>
->>>>>>> 57b844be6da4e12c941b4e0bc9c91c6c48d4bc56
